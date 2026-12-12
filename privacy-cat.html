@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — Cat Podcast Bot</title>
+<style>
+  body { font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.7; max-width: 800px; margin: 40px auto; padding: 0 24px; color: #1a1a2e; background: #f7f8fc; }
+  h1 { color: #e8590c; }
+  h2 { color: #f76707; margin-top: 2em; }
+  .meta { color: #666; font-size: 0.9em; }
+  ul { padding-left: 1.3em; }
+  footer { margin-top: 3em; padding-top: 1em; border-top: 1px solid #ddd; font-size: 0.85em; color: #888; }
+</style>
+</head>
+<body>
+<h1>Privacy Policy</h1>
+<p class="meta">Effective date: December 11, 2026 · Applies to the <strong>Cat Podcast Bot</strong> OAuth application (project <code>cat-podcast-automation</code>)</p>
+
+<h2>What this app is</h2>
+<p>Cat Podcast Bot is a personal automation pipeline that generates AI comedy podcast episodes and short videos (script, voice, visuals, assembly) and uploads them to the owner's own YouTube channel ("The Simba Show").</p>
+
+<h2>What data we access</h2>
+<ul>
+  <li><strong>Manage your YouTube account</strong> — OAuth scope <code>https://www.googleapis.com/auth/youtube</code>. Used only to upload videos, set thumbnails, and add episodes to the channel's playlists on the owner's account.</li>
+</ul>
+
+<h2>What we store</h2>
+<ul>
+  <li><strong>OAuth client ID, client secret, and refresh token</strong> — stored as encrypted GitHub repository Secrets (with an encrypted fallback inside the private repository). They never appear in logs or artifacts.</li>
+  <li><strong>Generated content</strong> — scripts, audio, images, video files, and episode metadata (titles, counters) inside the private repository and its run artifacts.</li>
+</ul>
+
+<h2>What we do NOT do</h2>
+<ul>
+  <li>No viewer or third-party personal data is collected.</li>
+  <li>No data is sold, shared, or sent anywhere beyond Google (for OAuth), GitHub (storage/CI), and free-tier generation services (EdgeTTS, Groq, Hugging Face) that process only the generated script text.</li>
+  <li>No cookies, no analytics, no tracking.</li>
+</ul>
+
+<h2>Retention &amp; deletion</h2>
+<p>OAuth credentials remain valid until revoked. Revoke this app's access any time at <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener">Google Account → Data &amp; privacy → Third-party connections</a>. Repository data is retained until deleted by its owner.</p>
+
+<h2>Contact</h2>
+<p>Questions? Email <a href="mailto:mohammedimthiyaz832@gmail.com">mohammedimthiyaz832@gmail.com</a>.</p>
+
+<footer>Cat Podcast Bot · Privacy Policy · Last updated December 11, 2026</footer>
+</body>
+</html>
