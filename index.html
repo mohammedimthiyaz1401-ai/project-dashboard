@@ -212,6 +212,8 @@
         .email-addr { font-weight: 700; color: #ffb74d; font-size: 12px; letter-spacing: 0.3px; margin-bottom: 3px; display: flex; align-items: center; gap: 6px; }
         .copy-btn { background: rgba(255,183,77,0.15); border: 1px solid rgba(255,183,77,0.3); color: #ffb74d; cursor: pointer; padding: 2px 6px; border-radius: 4px; font-size: 10px; transition: all 0.2s; display: inline-flex; align-items: center; gap: 3px; }
         .copy-btn:hover { background: rgba(255,183,77,0.3); }
+        @keyframes notifIn { from { transform: translateX(120%); opacity: 0; } to { transform: none; opacity: 1; } }
+        @keyframes notifOut { from { transform: none; opacity: 1; } to { transform: translateX(120%); opacity: 0; } }
         .copy-btn.copied { background: rgba(105,240,174,0.2); color: #69f0ae; border-color: rgba(105,240,174,0.3); }
         .email-tags { display: flex; flex-wrap: wrap; gap: 2px; }
         .email-tag { padding: 2px 6px; border-radius: 3px; font-size: 9px; font-weight: 600; letter-spacing: 0.3px; }
@@ -901,25 +903,25 @@ DESIGN RULES:
             { name: 'Book 3 - KDP Upload', url: 'https://kdp.amazon.com' },
             { name: 'Book 3 - Files', url: 'https://github.com/cybersecurityocean/practical-ai-healthcare/tree/main/book-03-healthy-ai-implementation-roadmap' },
             // Airdrop / testnet activity links
-            { name: 'Thor - SaveTheLife', url: 'https://thor.savethelife.io/',
-            { name: 'Ryfinite App', url: 'https://ryfinite.com/app',
-            { name: 'Ryfinite Quests - QERN DEX', url: 'https://ryfinite.com/app/quests/qern-dex',
-            { name: 'D-Horse Genesis', url: 'https://genesis.dhorse.fun/apply?r=PGGS5J',
-            { name: 'Bullshot Gems', url: 'https://gem.bullshot.io/quests',
-            { name: 'OneSwap Waitlist', url: 'https://www.oneswap.cc/waitlist/dashboard',
-            { name: 'Quip Airdrop', url: 'https://quest.quip.network/airdrop',
-            { name: 'Polyester Testnet', url: 'https://testnet.polyester.com/',
-            { name: 'Primus Labs Points', url: 'https://points.primuslabs.xyz/home?ref=H5P7OB0',
-            { name: '4D Labs Tasks', url: 'https://dapp.4dlabs.space/tasks',
-            { name: 'Psy Psychonaut', url: 'https://psy.xyz/psychonaut/activity',
-            { name: 'VibeVibe Guilds (Ref)', url: 'https://testnet.vibevibe.fun/guilds?ref=VV1-6XY5I16LSP69BWJ309KH5MAIMUVQ1FMN',
-            { name: 'Psy Protocol Staging', url: 'https://app-stg.psy-protocol.xyz/#/',
-            { name: 'OnlyFHens', url: 'https://onlyfhens.fhenix.io/',
-            { name: 'FHE Swag Shop', url: 'https://fheswagshop.fhenix.io/shop',
-            { name: 'TITANX Testnet', url: 'https://testnet.titanx.cc/trade/btc-usdcx',
-            { name: 'Ynerax', url: 'https://www.ynerax.one/?ref=PLC65D',
-            { name: 'Quip Network Account', url: 'https://tinyurl.com/Account-quip-network',
-            { name: 'Glider Dashboard', url: 'https://glider.fi/dashboard'
+            { name: 'Thor - SaveTheLife', url: 'https://thor.savethelife.io/' },
+            { name: 'Ryfinite App', url: 'https://ryfinite.com/app' },
+            { name: 'Ryfinite Quests - QERN DEX', url: 'https://ryfinite.com/app/quests/qern-dex' },
+            { name: 'D-Horse Genesis', url: 'https://genesis.dhorse.fun/apply?r=PGGS5J' },
+            { name: 'Bullshot Gems', url: 'https://gem.bullshot.io/quests' },
+            { name: 'OneSwap Waitlist', url: 'https://www.oneswap.cc/waitlist/dashboard' },
+            { name: 'Quip Airdrop', url: 'https://quest.quip.network/airdrop' },
+            { name: 'Polyester Testnet', url: 'https://testnet.polyester.com/' },
+            { name: 'Primus Labs Points', url: 'https://points.primuslabs.xyz/home?ref=H5P7OB0' },
+            { name: '4D Labs Tasks', url: 'https://dapp.4dlabs.space/tasks' },
+            { name: 'Psy Psychonaut', url: 'https://psy.xyz/psychonaut/activity' },
+            { name: 'VibeVibe Guilds (Ref)', url: 'https://testnet.vibevibe.fun/guilds?ref=VV1-6XY5I16LSP69BWJ309KH5MAIMUVQ1FMN' },
+            { name: 'Psy Protocol Staging', url: 'https://app-stg.psy-protocol.xyz/#/' },
+            { name: 'OnlyFHens', url: 'https://onlyfhens.fhenix.io/' },
+            { name: 'FHE Swag Shop', url: 'https://fheswagshop.fhenix.io/shop' },
+            { name: 'TITANX Testnet', url: 'https://testnet.titanx.cc/trade/btc-usdcx' },
+            { name: 'Ynerax', url: 'https://www.ynerax.one/?ref=PLC65D' },
+            { name: 'Quip Network Account', url: 'https://tinyurl.com/Account-quip-network' },
+            { name: 'Glider Dashboard', url: 'https://glider.fi/dashboard' }
         ];
         // Seed defaults when empty, and merge any missing defaults so new links reach returning visitors too
         let urlsChanged = false;
@@ -967,7 +969,14 @@ DESIGN RULES:
 
         function exportUrls() {
             const text = projectUrls.map(u => u.name + ': ' + u.url).join('\n');
-            navigator.clipboard.writeText(text).then(() => showNotif('URLs copied!')).catch(() => showNotif('Copy failed!', true));
+            navigator.clipboard.writeText(text).then(() => showNotif('URLs copied!')).catch(() => {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); showNotif('URLs copied!'); } catch (e) { showNotif('Copy failed!', true); }
+                document.body.removeChild(ta);
+            });
         }
 
         function copyGeminiPrompt() {
@@ -1025,13 +1034,27 @@ DESIGN RULES:
 
         function showNotif(msg, isError) {
             const n = document.createElement('div');
-            n.style.cssText = 'position:fixed;top:20px;right:20px;background:' + (isError ? 'rgba(255,0,0,0.9)' : 'rgba(105,240,174,0.9)') + ';color:#fff;padding:12px 20px;border-radius:8px;z-index:99999;font-weight:bold;';
+            n.style.cssText = 'position:fixed;top:20px;right:20px;background:' + (isError ? 'rgba(255,0,0,0.9)' : 'rgba(105,240,174,0.9)') + ';color:#fff;padding:12px 20px;border-radius:8px;z-index:99999;font-weight:bold;box-shadow:0 4px 16px rgba(0,0,0,0.4);animation:notifIn 0.3s ease;';
             n.textContent = msg;
             document.body.appendChild(n);
-            setTimeout(() => n.remove(), 2000);
+            setTimeout(() => { n.style.animation = 'notifOut 0.3s ease forwards'; setTimeout(() => n.remove(), 300); }, 2000);
         }
 
         window.addEventListener('DOMContentLoaded', renderUrls);
+
+        // Click anywhere on an email address to copy it (button still works too)
+        window.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.email-addr').forEach(el => {
+                el.style.cursor = 'pointer';
+                el.title = 'Click to copy';
+                el.addEventListener('click', (e) => {
+                    if (e.target.closest('.copy-btn')) return; // the button handles itself
+                    const btn = el.querySelector('.copy-btn');
+                    const m = btn && (btn.getAttribute('onclick') || '').match(/'([^']+)'/);
+                    copyEmail(btn || el, m ? m[1] : el.textContent.trim());
+                });
+            });
+        });
 
         // MEOW Assistant
         let meowChatOpen = false, meowListening = false, meowRecognition = null, meowSpeaking = false, meowMuted = false, meowLastSpoken = '', meowSpeakTimeout = null, meowProcessing = false;
