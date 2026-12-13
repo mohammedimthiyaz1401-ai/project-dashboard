@@ -1,7 +1,7 @@
 # Project Dashboard - AGENTS.md
 
 ## What
-Personal project dashboard with MEOW chat assistant. Shows all project statuses, YouTube channels, emails, URLs, book upload status, LinkedIn content ideas.
+Personal project dashboard with MEOW chat assistant. Shows all project statuses, YouTube channels, emails, URLs.
 
 ## Tech Stack
 - Single-page HTML/JS (no framework)
@@ -14,18 +14,17 @@ Personal project dashboard with MEOW chat assistant. Shows all project statuses,
 
 ## Sections (in order)
 1. Header (name, title, location)
-2. Stats Row (repos, channels, books, websites, activities, emails)
-3. YouTube & Rumble Status
+2. Stats Row (repos, channels, websites, emails)
+3. YouTube Status (3 channels: AI Content Network, Cat Podcast, AI News Bot)
 4. Quick Links
-5. Airdrop & Testnet Activities (19 clickable airdrop/testnet links)
-6. Websites & Portfolio
-7. Infrastructure
-8. Future Tools to Adopt
-9. LinkedIn Content (8 trending topics + weekly schedule)
-10. Email Accounts (with copy buttons)
-11. GitHub Repositories
-12. Book Upload & Prompts
-13. Project URLs
+5. Websites & Portfolio
+6. Infrastructure
+7. Future Tools to Adopt
+8. Email Accounts (with copy buttons)
+9. GitHub Repositories
+10. Project URLs
+
+Removed 2026-12 (do not re-add without asking): Airdrop & Testnet Activities, Book Upload & Prompts, LinkedIn Content, Cat Countdown (header box). The 19 airdrop URLs were added to `retiredUrls` so saved localStorage copies get purged on load.
 
 ## How to Deploy
 ```
@@ -35,8 +34,8 @@ git push origin main
 
 ## How to Add a Section
 1. Add HTML div with class="section" data-section="name"
-2. Add to scrollTo map in JS (line ~1064)
-3. Add to websiteControl sections map (line ~945)
+2. Add to scrollToSection() map in JS
+3. Add to websiteControl.scrollTo map in JS
 4. Add to priorityMap in sortSectionsByPriority() — otherwise it gets default priority 5 and the YT status checker reorders it below other sections on load
 5. Add to hide/show commands in MEOW
 
@@ -55,16 +54,13 @@ git push origin main
 
 ## Dashboard Rules
 - New repo: Add to Quick Links, GitHub Repos, PROJECT URLS
-- New activity/airdrop link: Add to AIRDROP & TESTNET ACTIVITIES section AND defaultUrls (both, so it reaches returning visitors via the merge)
 - New email: Add to Email Accounts section
 - New YouTube channel: Add to YT_REPOS in checkYouTubeStatus()
 - Project status change: Update badge
 - Always commit + push after edits
 
 ## LinkedIn Content Section
-- 8 trending topics with post ideas, hashtags
-- Weekly schedule: Mon-Sun topic rotation
-- Best times: 8-10 AM or 5-7 PM IST
+(REMOVED 2026-12 — section no longer exists in index.html; do not re-add without asking)
 
 ## .gitignore
 None needed (single HTML file, no secrets)
