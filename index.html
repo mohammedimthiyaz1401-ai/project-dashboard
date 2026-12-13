@@ -143,28 +143,6 @@
         .header-sub a:hover { color: #fff; text-shadow: 0 0 10px rgba(255,183,77,0.7); }
         .date-display { color: #706050; font-size: 13px; margin-top: 5px; font-family: 'Orbitron', monospace; letter-spacing: 1.5px; }
 
-        .countdown-section {
-            background: rgba(255,107,0,0.12); border: 1px solid rgba(255,150,50,0.25);
-            border-radius: 10px; padding: 8px 14px; text-align: center;
-            box-shadow: 0 4px 20px rgba(255,107,0,0.15); min-width: 260px;
-            position: relative; overflow: hidden;
-        }
-        .countdown-section::before {
-            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
-            background: conic-gradient(from 0deg, transparent, rgba(255,107,0,0.08), transparent);
-            animation: countdownSpin 10s linear infinite;
-        }
-        @keyframes countdownSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-        .countdown-section > * { position: relative; z-index: 1; }
-        .countdown-title { font-family: 'Orbitron', monospace; color: #ffb74d; font-size: 12px; font-weight: 700; letter-spacing: 2.5px; margin-bottom: 3px; }
-        .countdown-subtitle { color: #a08060; font-size: 10px; letter-spacing: 1px; margin-bottom: 6px; }
-        .countdown-timer { display: flex; justify-content: center; gap: 5px; }
-        .countdown-box { background: rgba(20,15,10,0.6); border: 1px solid rgba(255,150,50,0.2); border-radius: 6px; padding: 5px 8px; min-width: 55px; }
-        .countdown-number { font-family: 'Orbitron', monospace; font-size: 22px; font-weight: 900; color: #ffb74d; line-height: 1; text-shadow: 0 0 10px rgba(255,183,77,0.5); }
-        .countdown-label { color: #a08060; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
-        .countdown-date { color: #ff9632; font-size: 11px; font-weight: 600; margin-top: 4px; letter-spacing: 0.5px; }
-        .countdown-status { color: #ff6b6b; font-size: 10px; margin-top: 3px; font-weight: 600; letter-spacing: 1px; }
-
         .content { padding: 20px 30px 30px; }
         .stats-row { display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: nowrap; }
         .stat-pill { flex: 1; min-width: 110px; background: rgba(20,15,10,0.5); border: 1px solid rgba(255,150,50,0.15); border-radius: 12px; padding: 14px 10px; text-align: center; transition: all 0.35s ease; cursor: pointer; }
@@ -396,42 +374,26 @@
                     <div class="header-sub">MOHAMMED IMTHIYAZ A &bull; <a href="mailto:cybersecurityocean@gmail.com">cybersecurityocean@gmail.com</a> &bull; <a href="https://github.com/mohammedimthiyaz1401-ai" target="_blank">GitHub: mohammedimthiyaz1401-ai</a></div>
                     <div class="date-display" id="dateDisplay"></div>
                 </div>
-                <div class="countdown-section">
-                    <div class="countdown-title">🐱 CAT COUNTDOWN</div>
-                    <div class="countdown-subtitle">Time until next purr session</div>
-                    <div class="countdown-timer">
-                        <div class="countdown-box"><div class="countdown-number" id="countDays">0</div><div class="countdown-label">Days</div></div>
-                        <div class="countdown-box"><div class="countdown-number" id="countHours">0</div><div class="countdown-label">Hours</div></div>
-                        <div class="countdown-box"><div class="countdown-number" id="countMins">0</div><div class="countdown-label">Mins</div></div>
-                        <div class="countdown-box"><div class="countdown-number" id="countSecs">0</div><div class="countdown-label">Secs</div></div>
-                    </div>
-                    <div class="countdown-date" id="nextCatVideo"></div>
-                    <div class="countdown-status" id="countdownStatus">🐱 Next video loading...</div>
-                </div>
             </div>
         </div>
 
         <div class="content">
             <div class="stats-row">
-                <div class="stat-pill" onclick="scrollToSection('github')"><div class="stat-num" id="repoCount">14</div><div class="stat-lbl">Repos</div></div>
-                <div class="stat-pill" onclick="scrollToSection('youtube')"><div class="stat-num" id="channelCount">4</div><div class="stat-lbl">Channels</div></div>
-                <div class="stat-pill" onclick="scrollToSection('bookupload')"><div class="stat-num" id="bookCount">3</div><div class="stat-lbl">Books</div></div>
-                <div class="stat-pill" onclick="scrollToSection('websites')"><div class="stat-num" id="websiteCount">6</div><div class="stat-lbl">Websites</div></div>
-                <div class="stat-pill" onclick="scrollToSection('activity')"><div class="stat-num" id="activityCount">19</div><div class="stat-lbl">Activities</div></div>
+                <div class="stat-pill" onclick="scrollToSection('github')"><div class="stat-num" id="repoCount">12</div><div class="stat-lbl">Repos</div></div>
+                <div class="stat-pill" onclick="scrollToSection('youtube')"><div class="stat-num" id="channelCount">3</div><div class="stat-lbl">Channels</div></div>
+                <div class="stat-pill" onclick="scrollToSection('websites')"><div class="stat-num" id="websiteCount">5</div><div class="stat-lbl">Websites</div></div>
                 <div class="stat-pill" onclick="scrollToSection('email')"><div class="stat-num" id="emailCount">9</div><div class="stat-lbl">Emails</div></div>
             </div>
 
             <div class="section" data-section="youtube">
-                <div class="section-title">📺 YOUTUBE & RUMBLE STATUS</div>
+                <div class="section-title">📺 YOUTUBE STATUS</div>
                 <div id="yt-status" class="cards" style="flex-direction:column;">
                     <div class="card" style="max-width:100%;"><div class="card-desc">Loading channel status...</div></div>
                 </div>
                 <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
                     <button class="card-link" onclick="checkYouTubeStatus()" style="background:rgba(105,240,174,0.15);border-color:rgba(105,240,174,0.3);">Refresh Status</button>
                     <a AI Content Network Runs @mohammedimthiyaz1401-ai</a>
-                    <a Rumble Runs @imthi92</a>
                     <a Cat Podcast Runs @imthi92</a>
-                    <a Stick Cat Runs @imthi92</a>
                     <a AI News Bot Runs @futureintelligence4-netizen</a>
                 </div>
             </div>
@@ -446,36 +408,10 @@
                     <div class="card" style="padding:6px 8px;max-width:100%;"><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:11px;font-weight:600;color:#ffe0c0;">📚 Book 1</span><a href="https://cyberwave407.gumroad.com/l/ai-healthcare-dos-donts" class="card-link" target="_blank" style="font-size:9px;padding:2px 6px;">Gumroad</a></div></div>
                     <div class="card" style="padding:6px 8px;max-width:100%;"><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:11px;font-weight:600;color:#ffe0c0;">📚 Book 2</span><a href="https://cyberwave407.gumroad.com/l/Stop-AI-From-Leaking-Patient-Data" class="card-link" target="_blank" style="font-size:9px;padding:2px 6px;">Gumroad</a></div></div>
                     <div class="card" style="padding:6px 8px;max-width:100%;"><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:11px;font-weight:600;color:#ffe0c0;">🤖 AI Network</span><a href="https://github.com/mohammedimthiyaz1401-ai/ai-content-network" class="card-link" target="_blank" style="font-size:9px;padding:2px 6px;">GitHub @mohammedimthiyaz1401-ai</a></div></div>
-                    <div class="card" style="padding:6px 8px;max-width:100%;"><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:11px;font-weight:600;color:#ffe0c0;">🎬 Rumble</span><a href="https://github.com/imthi92/rumble-podcast-automation" class="card-link" target="_blank" style="font-size:9px;padding:2px 6px;">GitHub @imthi92</a></div></div>
                     <div class="card" style="padding:6px 8px;max-width:100%;"><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:11px;font-weight:600;color:#ffe0c0;">📖 Ebook</span><a href="https://github.com/mohammedimthiyaz1401-ai/ebook-builder" class="card-link" target="_blank" style="font-size:9px;padding:2px 6px;">GitHub @mohammedimthiyaz1401-ai</a></div></div>
                     <div class="card" style="padding:6px 8px;max-width:100%;"><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:11px;font-weight:600;color:#ffe0c0;">🏥 Healthcare Updates</span><a href="https://healthcare-updates-sooty.vercel.app/" class="card-link" target="_blank" style="font-size:9px;padding:2px 6px;">Open</a></div></div>
                     <div class="card" style="padding:6px 8px;max-width:100%;"><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:11px;font-weight:600;color:#ffe0c0;">⚡ ToolVerse</span><a href="https://ai-tools-directory-imti1.vercel.app/" class="card-link" target="_blank" style="font-size:9px;padding:2px 6px;">Open</a></div></div>
                     <div class="card" style="padding:6px 8px;max-width:100%;"><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:11px;font-weight:600;color:#ffe0c0;">🍳 JabilliCloud Kitchen</span><a href="https://jabillicloudkitchen.vercel.app/" class="card-link" target="_blank" style="font-size:9px;padding:2px 6px;">Open</a></div></div>
-                </div>
-            </div>
-            <div class="section" data-section="activity">
-                <div class="section-title">🪂 AIRDROP & TESTNET ACTIVITIES</div>
-                <div class="cards" style="gap:4px;">
-                    <div class="card" style="padding:6px 8px;max-width:100%;"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><span style="font-size:11px;font-weight:600;color:#ffe0c0;">⚡ Thor — SaveTheLife</span><span style="display:flex;gap:6px;align-items:center;white-space:nowrap;"><span style="font-size:9px;color:#ffb74d;">Airdrop</span><a href="https://thor.savethelife.io/" class="card-link" target="_blank" style="font-size:9px;padding:2px 6px;">Open</a></span></div></div>
-                    <div class="card" style="padding:6px 8px;max-width:100%;"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><span style="font-size:11px;font-weight:600;color:#ffe0c0;">♾️ Ryfinite App</span><span style="display:flex;gap:6px;align-items:center;white-space:nowrap;"><span style="font-size:9px;color:#ffb74d;">App</span><a href="https://ryfinite.com/app" class="card-link" target="_blank" style="font-size:9px;padding:2px 6px;">Open</a></span></div></div>
-                    <div class="card" style="padding:6px 8px;max-width:100%;"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><span style="font-size:11px;font-weight:600;color:#ffe0c0;">🧩 Quests — QERN DEX</span><span style="display:flex;gap:6px;align-items:center;white-space:nowrap;"><span style="font-size:9px;color:#ffb74d;">Quests</span><a href="https://ryfinite.com/app/quests/qern-dex" class="card-link" target="_blank" style="font-size:9px;padding:2px 6px;">Open</a></span></div></div>
-                    <div class="card" style="padding:6px 8px;max-width:100%;"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><span style="font-size:11px;font-weight:600;color:#ffe0c0;">🐎 D-Horse Genesis (Ref)</span><span style="display:flex;gap:6px;align-items:center;white-space:nowrap;"><span style="font-size:9px;color:#ffb74d;">Airdrop</span><a href="https://genesis.dhorse.fun/apply?r=PGGS5J" class="card-link" target="_blank" style="font-size:9px;padding:2px 6px;">Open</a></span></div></div>
-                    <div class="card" style="padding:6px 8px;max-width:100%;"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><span style="font-size:11px;font-weight:600;color:#ffe0c0;">💎 Bullshot Gems — Quests</span><span style="display:flex;gap:6px;align-items:center;white-space:nowrap;"><span style="font-size:9px;color:#ffb74d;">Quests</span><a href="https://gem.bullshot.io/quests" class="card-link" target="_blank" style="font-size:9px;padding:2px 6px;">Open</a></span></div></div>
-                    <div class="card" style="padding:6px 8px;max-width:100%;"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><span style="font-size:11px;font-weight:600;color:#ffe0c0;">🔄 OneSwap Waitlist</span><span style="display:flex;gap:6px;align-items:center;white-space:nowrap;"><span style="font-size:9px;color:#ffb74d;">Waitlist</span><a href="https://www.oneswap.cc/waitlist/dashboard" class="card-link" target="_blank" style="font-size:9px;padding:2px 6px;">Open</a></span></div></div>
-                    <div class="card" style="padding:6px 8px;max-width:100%;"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><span style="font-size:11px;font-weight:600;color:#ffe0c0;">🪙 Quip Airdrop Quest</span><span style="display:flex;gap:6px;align-items:center;white-space:nowrap;"><span style="font-size:9px;color:#ffb74d;">Airdrop</span><a href="https://quest.quip.network/airdrop" class="card-link" target="_blank" style="font-size:9px;padding:2px 6px;">Open</a></span></div></div>
-                    <div class="card" style="padding:6px 8px;max-width:100%;"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><span style="font-size:11px;font-weight:600;color:#ffe0c0;">🧵 Polyester Testnet</span><span style="display:flex;gap:6px;align-items:center;white-space:nowrap;"><span style="font-size:9px;color:#ffb74d;">Testnet</span><a href="https://testnet.polyester.com/" class="card-link" target="_blank" style="font-size:9px;padding:2px 6px;">Open</a></span></div></div>
-                    <div class="card" style="padding:6px 8px;max-width:100%;"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><span style="font-size:11px;font-weight:600;color:#ffe0c0;">🌟 Primus Labs Points (Ref)</span><span style="display:flex;gap:6px;align-items:center;white-space:nowrap;"><span style="font-size:9px;color:#ffb74d;">Points</span><a href="https://points.primuslabs.xyz/home?ref=H5P7OB0" class="card-link" target="_blank" style="font-size:9px;padding:2px 6px;">Open</a></span></div></div>
-                    <div class="card" style="padding:6px 8px;max-width:100%;"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><span style="font-size:11px;font-weight:600;color:#ffe0c0;">🛰️ 4D Labs — Tasks</span><span style="display:flex;gap:6px;align-items:center;white-space:nowrap;"><span style="font-size:9px;color:#ffb74d;">Tasks</span><a href="https://dapp.4dlabs.space/tasks" class="card-link" target="_blank" style="font-size:9px;padding:2px 6px;">Open</a></span></div></div>
-                    <div class="card" style="padding:6px 8px;max-width:100%;"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><span style="font-size:11px;font-weight:600;color:#ffe0c0;">🧘 Psy Psychonaut Activity</span><span style="display:flex;gap:6px;align-items:center;white-space:nowrap;"><span style="font-size:9px;color:#ffb74d;">Activity</span><a href="https://psy.xyz/psychonaut/activity" class="card-link" target="_blank" style="font-size:9px;padding:2px 6px;">Open</a></span></div></div>
-                    <div class="card" style="padding:6px 8px;max-width:100%;"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><span style="font-size:11px;font-weight:600;color:#ffe0c0;">🔊 VibeVibe Guilds (Ref)</span><span style="display:flex;gap:6px;align-items:center;white-space:nowrap;"><span style="font-size:9px;color:#ffb74d;">Testnet</span><a href="https://testnet.vibevibe.fun/guilds?ref=VV1-6XY5I16LSP69BWJ309KH5MAIMUVQ1FMN" class="card-link" target="_blank" style="font-size:9px;padding:2px 6px;">Open</a></span></div></div>
-                    <div class="card" style="padding:6px 8px;max-width:100%;"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><span style="font-size:11px;font-weight:600;color:#ffe0c0;">🧪 Psy Protocol (Staging)</span><span style="display:flex;gap:6px;align-items:center;white-space:nowrap;"><span style="font-size:9px;color:#ffb74d;">Testnet</span><a href="https://app-stg.psy-protocol.xyz/#/" class="card-link" target="_blank" style="font-size:9px;padding:2px 6px;">Open</a></span></div></div>
-                    <div class="card" style="padding:6px 8px;max-width:100%;"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><span style="font-size:11px;font-weight:600;color:#ffe0c0;">🐔 OnlyFHens (Fhenix)</span><span style="display:flex;gap:6px;align-items:center;white-space:nowrap;"><span style="font-size:9px;color:#ffb74d;">Testnet</span><a href="https://onlyfhens.fhenix.io/" class="card-link" target="_blank" style="font-size:9px;padding:2px 6px;">Open</a></span></div></div>
-                    <div class="card" style="padding:6px 8px;max-width:100%;"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><span style="font-size:11px;font-weight:600;color:#ffe0c0;">👕 FHE Swag Shop</span><span style="display:flex;gap:6px;align-items:center;white-space:nowrap;"><span style="font-size:9px;color:#ffb74d;">Shop</span><a href="https://fheswagshop.fhenix.io/shop" class="card-link" target="_blank" style="font-size:9px;padding:2px 6px;">Open</a></span></div></div>
-                    <div class="card" style="padding:6px 8px;max-width:100%;"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><span style="font-size:11px;font-weight:600;color:#ffe0c0;">📈 TITANX Testnet — BTC/USDCX</span><span style="display:flex;gap:6px;align-items:center;white-space:nowrap;"><span style="font-size:9px;color:#ffb74d;">Testnet</span><a href="https://testnet.titanx.cc/trade/btc-usdcx" class="card-link" target="_blank" style="font-size:9px;padding:2px 6px;">Open</a></span></div></div>
-                    <div class="card" style="padding:6px 8px;max-width:100%;"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><span style="font-size:11px;font-weight:600;color:#ffe0c0;">💠 Ynerax (Referral)</span><span style="display:flex;gap:6px;align-items:center;white-space:nowrap;"><span style="font-size:9px;color:#ffb74d;">Airdrop</span><a href="https://www.ynerax.one/?ref=PLC65D" class="card-link" target="_blank" style="font-size:9px;padding:2px 6px;">Open</a></span></div></div>
-                    <div class="card" style="padding:6px 8px;max-width:100%;"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><span style="font-size:11px;font-weight:600;color:#ffe0c0;">🔗 Quip Network Account</span><span style="display:flex;gap:6px;align-items:center;white-space:nowrap;"><span style="font-size:9px;color:#ffb74d;">Airdrop</span><a href="https://tinyurl.com/Account-quip-network" class="card-link" target="_blank" style="font-size:9px;padding:2px 6px;">Open</a></span></div></div>
-                    <div class="card" style="padding:6px 8px;max-width:100%;"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><span style="font-size:11px;font-weight:600;color:#ffe0c0;">🛩️ Glider Dashboard</span><span style="display:flex;gap:6px;align-items:center;white-space:nowrap;"><span style="font-size:9px;color:#ffb74d;">Dashboard</span><a href="https://glider.fi/dashboard" class="card-link" target="_blank" style="font-size:9px;padding:2px 6px;">Open</a></span></div></div>
-
                 </div>
             </div>
 
@@ -484,7 +420,6 @@
                 <div class="cards">
                     <div class="card"><div class="card-head"><div class="card-name">Portfolio Website</div><span class="badge badge-done">LIVE</span></div><div class="card-desc">Personal & professional portfolio.</div><div class="card-links"><a href="https://myportfolio-seven-ruby-43.vercel.app/" class="card-link" target="_blank">View Site</a></div></div>
                     <div class="card"><div class="card-head"><div class="card-name">Supermarket Website</div><span class="badge badge-done">LIVE</span></div><div class="card-desc">Hyderabad supermarket with virtual store & recipe mode.</div><div class="card-links"><a href="https://mohammedimthiyaz1401-ai.github.io/supermarket-hyderabad/" class="card-link" target="_blank">Website</a><a href="https://github.com/mohammedimthiyaz1401-ai/supermarket-hyderabad" class="card-link" target="_blank">GitHub @mohammedimthiyaz1401-ai</a></div></div>
-                    <div class="card"><div class="card-head"><div class="card-name">Rumble Channel</div><span class="badge badge-hold">BLOCKED</span></div><div class="card-desc">Video podcast automation. Cloudflare blocked.</div><div class="card-links"><a href="https://github.com/imthi92/rumble-podcast-automation" class="card-link" target="_blank">GitHub @imthi92</a><a Runs @imthi92</a></div></div>
                     <div class="card"><div class="card-head"><div class="card-name">Healthcare Updates India</div><span class="badge badge-done">LIVE</span></div><div class="card-desc">Real-time healthcare news portal. 7 categories, hourly updates, date filter.</div><div class="card-links"><a href="https://healthcare-updates-sooty.vercel.app/" class="card-link" target="_blank">Website</a><a href="https://github.com/mohammedimthiyaz1401-ai/healthcare-updates" class="card-link" target="_blank">GitHub @mohammedimthiyaz1401-ai</a></div></div>
                     <div class="card"><div class="card-head"><div class="card-name">ToolVerse — AI Tools Directory</div><span class="badge badge-done">LIVE</span></div><div class="card-desc">75+ AI tools, 12 categories, free vs paid, alternatives, rankings.</div><div class="card-links"><a href="https://ai-tools-directory-imti1.vercel.app/" class="card-link" target="_blank">Website</a><a href="https://github.com/mohammedimthiyaz1401-ai/ai-tools-directory" class="card-link" target="_blank">GitHub @mohammedimthiyaz1401-ai</a></div></div>
                     <div class="card"><div class="card-head"><div class="card-name">JabilliCloud Kitchen</div><span class="badge badge-done">LIVE</span></div><div class="card-desc">Cloud kitchen website with menu, 3D effects, Hi-Fi mode.</div><div class="card-links"><a href="https://jabillicloudkitchen.vercel.app/" class="card-link" target="_blank">Website</a><a href="https://github.com/jabillicloudkitchen/JabilliCloudKitchen" class="card-link" target="_blank">GitHub @jabillicloudkitchen</a></div></div>
@@ -519,7 +454,7 @@
                     <div class="email-chip"><div class="email-addr">cybersecurityocean@gmail.com <button class="copy-btn" onclick="copyEmail(this, 'cybersecurityocean@gmail.com')">📋 Copy</button></div><div class="email-tags"><span class="email-tag">Books</span><span class="email-tag">Gumroad</span><span class="email-tag">GitHub: cybersecurityocean</span></div></div>
                     <div class="email-chip"><div class="email-addr">imthyazzilaan@gmail.com <button class="copy-btn" onclick="copyEmail(this, 'imthyazzilaan@gmail.com')">📋 Copy</button></div><div class="email-tags"><span class="email-tag">Personal</span></div></div>
                     <div class="email-chip"><div class="email-addr">Mohammedimthiyazimi@outlook.com <button class="copy-btn" onclick="copyEmail(this, 'Mohammedimthiyazimi@outlook.com')">📋 Copy</button></div><div class="email-tags"><span class="email-tag">Portfolio</span><span class="email-tag">Vercel</span><span class="email-tag">JabilliCloud</span><span class="email-tag">GitHub: imthiyazimi</span></div></div>
-                    <div class="email-chip"><div class="email-addr">mohammedimthiyaz832@gmail.com <button class="copy-btn" onclick="copyEmail(this, 'mohammedimthiyaz832@gmail.com')">📋 Copy</button></div><div class="email-tags"><span class="email-tag">Cat Podcast</span><span class="email-tag">Stick Cat</span><span class="email-tag">Rumble</span><span class="email-tag">GitHub: imthi92</span></div></div>
+                    <div class="email-chip"><div class="email-addr">mohammedimthiyaz832@gmail.com <button class="copy-btn" onclick="copyEmail(this, 'mohammedimthiyaz832@gmail.com')">📋 Copy</button></div><div class="email-tags"><span class="email-tag">Cat Podcast</span><span class="email-tag">GitHub: imthi92</span></div></div>
                     <div class="email-chip"><div class="email-addr">futureintelligence4@gmail.com <button class="copy-btn" onclick="copyEmail(this, 'futureintelligence4@gmail.com')">📋 Copy</button></div><div class="email-tags"><span class="email-tag">AI News Bot</span><span class="email-tag">GitHub: futureintelligence4-netizen</span></div></div>
                     <div class="email-chip"><div class="email-addr">mohammedimthiyaz1401@gmail.com <button class="copy-btn" onclick="copyEmail(this, 'mohammedimthiyaz1401@gmail.com')">📋 Copy</button></div><div class="email-tags"><span class="email-tag">Dashboard</span><span class="email-tag">MEOW</span><span class="email-tag">GitHub: mohammedimthiyaz1401-ai</span></div></div>
                     <div class="email-chip"><div class="email-addr">shafapittu@gmail.com <button class="copy-btn" onclick="copyEmail(this, 'shafapittu@gmail.com')">📋 Copy</button></div><div class="email-tags"><span class="email-tag">Backup</span></div></div>
@@ -535,8 +470,6 @@
                     <div class="card"><div class="card-head"><div class="card-name">portfolio</div><span class="badge badge-done">DONE</span></div><div class="card-desc"><strong>GitHub:</strong> <a href="https://github.com/imthiyazimi/portfolio" class="github-link" target="_blank">imthiyazimi/portfolio</a></div><div class="card-links"><a href="https://github.com/imthiyazimi/portfolio" class="card-link" target="_blank">GitHub</a></div></div>
                     <div class="card"><div class="card-head"><div class="card-name">cat-podcast-voice-gen</div><span class="badge badge-done">FIXED</span></div><div class="card-desc"><strong>GitHub:</strong> <a href="https://github.com/imthi92/cat-podcast-voice-gen" class="github-link" target="_blank">imthi92/cat-podcast-voice-gen</a><br>Code fixed &amp; pushed. Google OAuth published (non-expiring token) and upload-verified for <strong>The Simba Show</strong>. Waiting on the GitHub secret.</div><div class="card-links"><a href="https://github.com/imthi92/cat-podcast-voice-gen" class="card-link" target="_blank">GitHub</a></div></div>
                     <div class="card"><div class="card-head"><div class="card-name">ai-news-bot</div><span class="badge badge-hold">PATCH READY</span></div><div class="card-desc"><strong>GitHub:</strong> <a href="https://github.com/futureintelligence4-netizen/ai-news-bot" class="github-link" target="_blank">futureintelligence4-netizen/ai-news-bot</a><br>Broke 2026-10-12 (run #120): Microsoft answered the Edge-TTS websocket with 403 from GitHub IPs. Added a gTTS fallback &mdash; tested, produces audio.</div><div class="card-links"><a href="https://github.com/futureintelligence4-netizen/ai-news-bot" class="card-link" target="_blank">GitHub</a></div></div>
-                    <div class="card"><div class="card-head"><div class="card-name">stick-cat-academy</div><span class="badge badge-done">FIXED</span></div><div class="card-desc"><strong>GitHub:</strong> <a href="https://github.com/imthi92/stick-cat-academy" class="github-link" target="_blank">imthi92/stick-cat-academy</a><br>Code fixed &amp; pushed. Token minted and upload-verified for <strong>StickCatAcademy</strong>. Waiting on the GitHub secret.</div><div class="card-links"><a href="https://github.com/imthi92/stick-cat-academy" class="card-link" target="_blank">GitHub</a></div></div>
-                    <div class="card"><div class="card-head"><div class="card-name">rumble-podcast-automation</div><span class="badge badge-hold">BLOCKED</span></div><div class="card-desc"><strong>GitHub:</strong> <a href="https://github.com/imthi92/rumble-podcast-automation" class="github-link" target="_blank">imthi92/rumble-podcast-automation</a><br>Code fixed &amp; pushed. Still blocked on expired Rumble cookies + Cloudflare Turnstile. <em>Lowest priority.</em></div><div class="card-links"><a href="https://github.com/imthi92/rumble-podcast-automation" class="card-link" target="_blank">GitHub</a><a href="https://github.com/imthi92/rumble-podcast-automation/actions" class="card-link" target="_blank">Runs</a></div></div>
                     <div class="card"><div class="card-head"><div class="card-name">practical-ai-healthcare</div><span class="badge badge-progress">BOOK 3</span></div><div class="card-desc"><strong>GitHub:</strong> <a href="https://github.com/cybersecurityocean/practical-ai-healthcare" class="github-link" target="_blank">cybersecurityocean/practical-ai-healthcare</a></div><div class="card-links"><a href="https://github.com/cybersecurityocean/practical-ai-healthcare" class="card-link" target="_blank">GitHub</a></div></div>
                     <div class="card"><div class="card-head"><div class="card-name">ebook-builder</div><span class="badge badge-done">DONE</span></div><div class="card-desc"><strong>GitHub:</strong> <a href="https://github.com/mohammedimthiyaz1401-ai/ebook-builder" class="github-link" target="_blank">mohammedimthiyaz1401-ai/ebook-builder</a></div><div class="card-links"><a href="https://github.com/mohammedimthiyaz1401-ai/ebook-builder" class="card-link" target="_blank">GitHub</a></div></div>
                     <div class="card"><div class="card-head"><div class="card-name">project-dashboard</div><span class="badge badge-done">LIVE</span></div><div class="card-desc"><strong>GitHub:</strong> <a href="https://github.com/mohammedimthiyaz1401-ai/project-dashboard" class="github-link" target="_blank">mohammedimthiyaz1401-ai/project-dashboard</a></div><div class="card-links"><a href="https://github.com/mohammedimthiyaz1401-ai/project-dashboard" class="card-link" target="_blank">GitHub</a><a href="https://mohammedimthiyaz1401-ai.github.io/project-dashboard/" class="card-link" target="_blank">Live</a></div></div>
@@ -545,53 +478,6 @@
                     <div class="card"><div class="card-head"><div class="card-name">meow-assistant</div><span class="badge badge-done">LIVE</span></div><div class="card-desc"><strong>GitHub:</strong> <a href="https://github.com/mohammedimthiyaz1401-ai/meow-assistant" class="github-link" target="_blank">mohammedimthiyaz1401-ai/meow-assistant</a></div><div class="card-links"><a href="https://github.com/mohammedimthiyaz1401-ai/meow-assistant" class="card-link" target="_blank">GitHub</a><a href="https://mohammedimthiyaz1401-ai.github.io/meow-assistant/" class="card-link" target="_blank">Website</a></div></div>
                     <div class="card"><div class="card-head"><div class="card-name">ai-tools-directory</div><span class="badge badge-done">LIVE</span></div><div class="card-desc"><strong>GitHub:</strong> <a href="https://github.com/mohammedimthiyaz1401-ai/ai-tools-directory" class="github-link" target="_blank">mohammedimthiyaz1401-ai/ai-tools-directory</a></div><div class="card-links"><a href="https://github.com/mohammedimthiyaz1401-ai/ai-tools-directory" class="card-link" target="_blank">GitHub</a><a href="https://ai-tools-directory-imti1.vercel.app/" class="card-link" target="_blank">Website</a></div></div>
                     <div class="card"><div class="card-head"><div class="card-name">JabilliCloudKitchen</div><span class="badge badge-done">LIVE</span></div><div class="card-desc"><strong>GitHub:</strong> <a href="https://github.com/jabillicloudkitchen/JabilliCloudKitchen" class="github-link" target="_blank">jabillicloudkitchen/JabilliCloudKitchen</a></div><div class="card-links"><a href="https://github.com/jabillicloudkitchen/JabilliCloudKitchen" class="card-link" target="_blank">GitHub</a><a href="https://jabillicloudkitchen.vercel.app/" class="card-link" target="_blank">Website</a></div></div>
-                </div>
-            </div>
-
-            <div class="section" data-section="bookupload">
-                <div class="section-title">📚 BOOK UPLOAD & PROMPTS</div>
-                <div class="cards" style="gap:10px;">
-                    <!-- Book 3 Upload Card -->
-                    <div class="upload-card" style="flex:1;min-width:280px;">
-                        <div class="upload-title">📖 Book 3: Healthy AI Implementation Roadmap</div>
-                        <div class="upload-detail"><strong>Status:</strong> <span style="color:#69f0ae;">READY TO UPLOAD</span></div>
-                        <div class="upload-detail"><strong>Files:</strong> C:\Users\Imtiyaz\Documents\practical-ai-healthcare\book-03-healthy-ai-implementation-roadmap\</div>
-                        <div class="upload-detail"><strong>Gumroad Price:</strong> $4.99 &nbsp;|&nbsp; <strong>KDP Price:</strong> $7.99</div>
-                        <div class="upload-detail"><strong>ISBN:</strong> 9798193703846 &nbsp;|&nbsp; <strong>Pages:</strong> 30</div>
-                        <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;">
-                            <a href="https://gumroad.com/dashboard" class="card-link" target="_blank" style="background:rgba(79,209,197,0.15);border-color:rgba(79,209,197,0.3);">🛒 Gumroad Upload</a>
-                            <a href="https://kdp.amazon.com" class="card-link" target="_blank" style="background:rgba(255,183,77,0.15);border-color:rgba(255,183,77,0.3);">📦 KDP Upload</a>
-                            <a href="https://github.com/cybersecurityocean/practical-ai-healthcare/tree/main/book-03-healthy-ai-implementation-roadmap" class="card-link" target="_blank">📂 GitHub Files (@cybersecurityocean)</a>
-                        </div>
-                    </div>
-                    <!-- Gemini Prompt Card -->
-                    <div class="upload-card" style="flex:1;min-width:280px;">
-                        <div class="upload-title">🎨 Gemini Cover Prompt (Book 4+)</div>
-                        <div class="upload-detail"><strong>Use for:</strong> Generate book covers via Gemini, then resize with generate_covers.py</div>
-                        <div class="prompt-box">
-                            <button class="copy-prompt-btn" onclick="copyGeminiPrompt()">📋 Copy Prompt</button>
-                            <pre id="geminiPrompt">Create a premium ebook cover, portrait 1600x2400 pixels, photorealism with a subtle cinematic-digital finish (NOT cartoon, NOT illustration — a realistic, high-quality rendered look).
-
-COMPOSITION:
-- Background: deep navy #0B2447 with a soft glowing gradient, plus a delicate grid-dot technology pattern and faint bokeh light particles for depth.
-- A graceful, glowing ECG/heartbeat line in teal #4FD1C5 and sky blue #38BDF8 sweeps across the lower half in a smooth pulse.
-- A small, elegant medical-cross merged with a circuit node sits in the top-right corner as a subtle brand mark.
-
-PERSON (realistic photo):
-- Use the person from the uploaded reference photo — realistic, professional, approachable, wearing a smart blazer/shirt, confident warm smile, natural skin texture, soft studio lighting. Place them on the RIGHT side of the lower third, slightly overlapping into the cover, so they look like a real author portrait.
-
-TEXT (single-line, spelled EXACTLY — do NOT wrap onto two lines):
-- Top-center, one line only, small, letterspaced, teal: PRACTICAL AI IN HEALTHCARE
-- Center, ONE single bold white line only, clearly readable: [BOOK TITLE]
-- Below it, one line, medium, teal: [SUBTITLE]
-- Bottom, one line, medium, white: MOHAMMED IMTHIYAZ A
-
-DESIGN RULES:
-- Leave clean, uncluttered dark space behind all text so it is fully readable.
-- Balanced, symmetrical, attractive, high-end professional book cover.
-- No other words, watermarks, or logos. Cold, trustworthy, "no hype" mood.</pre>
-                        </div>
-                    </div>
                 </div>
             </div>
 
@@ -608,7 +494,7 @@ DESIGN RULES:
                 </div>
             </div>
         </div>
-        <div class="footer">LAST UPDATED: OCTOBER 2026 &bull; 🐱 MOHAMMED IMTHIYAZ A &bull; <a href="mailto:cybersecurityocean@gmail.com">cybersecurityocean@gmail.com</a> &bull; <a href="mailto:mohammedimthiyaz832@gmail.com">mohammedimthiyaz832@gmail.com (Rumble)</a> • GitHub: <a href="https://github.com/mohammedimthiyaz1401-ai" target="_blank">mohammedimthiyaz1401-ai</a></div>
+        <div class="footer">LAST UPDATED: DECEMBER 2026 &bull; 🐱 MOHAMMED IMTHIYAZ A &bull; <a href="mailto:cybersecurityocean@gmail.com">cybersecurityocean@gmail.com</a> &bull; <a href="mailto:mohammedimthiyaz832@gmail.com">mohammedimthiyaz832@gmail.com</a> • GitHub: <a href="https://github.com/mohammedimthiyaz1401-ai" target="_blank">mohammedimthiyaz1401-ai</a></div>
     </div>
 
     <!-- MEOW Chat Widget -->
@@ -684,31 +570,11 @@ DESIGN RULES:
         }
         updateDate();
 
-        // Countdown
-        function updateCountdown() {
-            const now = new Date();
-            const dow = now.getDay();
-            const target = new Date(now);
-            target.setDate(now.getDate() + ((6 - dow + 7) % 7 || 7));
-            target.setHours(10, 0, 0, 0);
-            let diff = target - now;
-            if (diff < 0) diff += 7 * 86400000;
-            document.getElementById('countDays').textContent = Math.floor(diff / 86400000);
-            document.getElementById('countHours').textContent = Math.floor((diff % 86400000) / 3600000);
-            document.getElementById('countMins').textContent = Math.floor((diff % 3600000) / 60000);
-            document.getElementById('countSecs').textContent = Math.floor((diff % 60000) / 1000);
-            document.getElementById('nextCatVideo').textContent = target.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
-        }
-        updateCountdown();
-        setInterval(updateCountdown, 1000);
-
-        // YouTube & Rumble Activity Status
+        // YouTube Activity Status
         const YT_REPOS = [
             { name: 'AI Content Network', repo: 'mohammedimthiyaz1401-ai/ai-content-network', channel: '@AIContentNetwork', type: 'youtube' },
             { name: 'Cat Podcast', repo: 'imthi92/cat-podcast-voice-gen', channel: '@CatHubPodcast', type: 'youtube' },
-            { name: 'Stick Cat Academy', repo: 'imthi92/stick-cat-academy', channel: '@StickCatAcademy', type: 'youtube' },
             { name: 'AI News Bot', repo: 'futureintelligence4-netizen/ai-news-bot', channel: '@FutureIntelligence', type: 'youtube' },
-            { name: 'Rumble Podcast', repo: 'imthi92/rumble-podcast-automation', channel: 'Rumble', type: 'rumble' },
         ];
 
         function toIST(utcDate) {
@@ -772,13 +638,10 @@ DESIGN RULES:
                         statusText = 'RUNNING';
                         sortOrder = 1;
                     }
-                    if (ch.type === 'rumble' && statusText === 'FAILED') {
-                        hasBlocked = true;
-                    }
 
                     const lastRun = latest ? timeAgo(new Date(latest.created_at)) : 'N/A';
                     const lastSuccessTime = lastSuccess ? timeAgo(new Date(lastSuccess.created_at)) : 'Never';
-                    const icon = ch.type === 'rumble' ? '🎬' : '📺';
+                    const icon = '📺';
 
                     let actionHtml = `<a href="https://github.com/${ch.repo}/actions" target="_blank" style="color:#ffb74d;text-decoration:none;font-size:10px;font-weight:600;">Runs</a>`;
                     if (lastFail && (!lastSuccess || new Date(lastFail.created_at) > new Date(lastSuccess.created_at))) {
@@ -840,9 +703,7 @@ DESIGN RULES:
             // Define priority order (lower = higher priority)
             const priorityMap = {
                 'youtube': hasFailed ? 0 : (hasBlocked ? 1 : 5),
-                'bookupload': 2,
                 'quicklinks': 3,
-                'activity': 4,
                 'websites': 4,
                 'infrastructure': 6,
                 'email': 7,
@@ -891,10 +752,7 @@ DESIGN RULES:
             { name: 'JabilliCloud Kitchen', url: 'https://jabillicloudkitchen.vercel.app/' },
             { name: 'AI Content Network', url: 'https://github.com/mohammedimthiyaz1401-ai/ai-content-network' },
             { name: 'Cat Podcast', url: 'https://github.com/imthi92/cat-podcast-voice-gen' },
-            { name: 'Stick Cat Academy', url: 'https://github.com/imthi92/stick-cat-academy' },
             { name: 'AI News Bot', url: 'https://github.com/futureintelligence4-netizen/ai-news-bot' },
-            { name: 'Rumble Podcast', url: 'https://github.com/imthi92/rumble-podcast-automation' },
-            { name: 'Rumble Runs', url: 'https://github.com/imthi92/rumble-podcast-automation/actions' },
             { name: 'Practical AI Healthcare', url: 'https://github.com/cybersecurityocean/practical-ai-healthcare' },
             { name: 'Ebook Builder', url: 'https://github.com/mohammedimthiyaz1401-ai/ebook-builder' },
             { name: 'Book 1 - Gumroad', url: 'https://cyberwave407.gumroad.com/l/ai-healthcare-dos-donts' },
@@ -902,26 +760,6 @@ DESIGN RULES:
             { name: 'Book 3 - Gumroad Upload', url: 'https://gumroad.com/dashboard' },
             { name: 'Book 3 - KDP Upload', url: 'https://kdp.amazon.com' },
             { name: 'Book 3 - Files', url: 'https://github.com/cybersecurityocean/practical-ai-healthcare/tree/main/book-03-healthy-ai-implementation-roadmap' },
-            // Airdrop / testnet activity links
-            { name: 'Thor - SaveTheLife', url: 'https://thor.savethelife.io/' },
-            { name: 'Ryfinite App', url: 'https://ryfinite.com/app' },
-            { name: 'Ryfinite Quests - QERN DEX', url: 'https://ryfinite.com/app/quests/qern-dex' },
-            { name: 'D-Horse Genesis', url: 'https://genesis.dhorse.fun/apply?r=PGGS5J' },
-            { name: 'Bullshot Gems', url: 'https://gem.bullshot.io/quests' },
-            { name: 'OneSwap Waitlist', url: 'https://www.oneswap.cc/waitlist/dashboard' },
-            { name: 'Quip Airdrop', url: 'https://quest.quip.network/airdrop' },
-            { name: 'Polyester Testnet', url: 'https://testnet.polyester.com/' },
-            { name: 'Primus Labs Points', url: 'https://points.primuslabs.xyz/home?ref=H5P7OB0' },
-            { name: '4D Labs Tasks', url: 'https://dapp.4dlabs.space/tasks' },
-            { name: 'Psy Psychonaut', url: 'https://psy.xyz/psychonaut/activity' },
-            { name: 'VibeVibe Guilds (Ref)', url: 'https://testnet.vibevibe.fun/guilds?ref=VV1-6XY5I16LSP69BWJ309KH5MAIMUVQ1FMN' },
-            { name: 'Psy Protocol Staging', url: 'https://app-stg.psy-protocol.xyz/#/' },
-            { name: 'OnlyFHens', url: 'https://onlyfhens.fhenix.io/' },
-            { name: 'FHE Swag Shop', url: 'https://fheswagshop.fhenix.io/shop' },
-            { name: 'TITANX Testnet', url: 'https://testnet.titanx.cc/trade/btc-usdcx' },
-            { name: 'Ynerax', url: 'https://www.ynerax.one/?ref=PLC65D' },
-            { name: 'Quip Network Account', url: 'https://tinyurl.com/Account-quip-network' },
-            { name: 'Glider Dashboard', url: 'https://glider.fi/dashboard' }
         ];
         // Seed defaults when empty, and merge any missing defaults so new links reach returning visitors too
         let urlsChanged = false;
@@ -933,9 +771,31 @@ DESIGN RULES:
             'https://zmine.si/app/mine',
             'https://t.me/gramstakee_bot/dapp?startapp=ref_475255045',
             'https://testnet.vibevibe.fun/guilds',
-            'https://tinyurl.com/ducatprotocol'
+            'https://tinyurl.com/ducatprotocol',
+            // Retired 2026-12: Airdrop & Testnet section removed
+            'https://thor.savethelife.io/',
+            'https://ryfinite.com/app',
+            'https://ryfinite.com/app/quests/qern-dex',
+            'https://genesis.dhorse.fun/apply?r=PGGS5J',
+            'https://gem.bullshot.io/quests',
+            'https://www.oneswap.cc/waitlist/dashboard',
+            'https://quest.quip.network/airdrop',
+            'https://testnet.polyester.com/',
+            'https://points.primuslabs.xyz/home?ref=H5P7OB0',
+            'https://dapp.4dlabs.space/tasks',
+            'https://psy.xyz/psychonaut/activity',
+            'https://testnet.vibevibe.fun/guilds?ref=VV1-6XY5I16LSP69BWJ309KH5MAIMUVQ1FMN',
+            'https://app-stg.psy-protocol.xyz/#/',
+            'https://onlyfhens.fhenix.io/',
+            'https://fheswagshop.fhenix.io/shop',
+            'https://testnet.titanx.cc/trade/btc-usdcx',
+            'https://www.ynerax.one/?ref=PLC65D',
+            'https://tinyurl.com/Account-quip-network',
+            'https://glider.fi/dashboard'
         ];
+        const beforeRetire = projectUrls.length;
         projectUrls = projectUrls.filter(u => !retiredUrls.includes(u.url));
+        if (projectUrls.length !== beforeRetire) urlsChanged = true;
         defaultUrls.forEach(d => { if (!projectUrls.some(u => u.url === d.url)) { projectUrls.push(d); urlsChanged = true; } });
         if (urlsChanged) localStorage.setItem('meow-urls', JSON.stringify(projectUrls));
 
@@ -979,27 +839,12 @@ DESIGN RULES:
             });
         }
 
-        function copyGeminiPrompt() {
-            const prompt = document.getElementById('geminiPrompt').textContent;
-            navigator.clipboard.writeText(prompt).then(() => showNotif('Prompt copied! Paste into Gemini.')).catch(() => {
-                const ta = document.createElement('textarea');
-                ta.value = prompt;
-                document.body.appendChild(ta);
-                ta.select();
-                document.execCommand('copy');
-                document.body.removeChild(ta);
-                showNotif('Prompt copied!');
-            });
-        }
-
         function scrollToSection(section) {
             const map = {
                 repos: '.section[data-section="github"]',
                 github: '.section[data-section="github"]',
                 channels: '.section[data-section="youtube"]',
                 youtube: '.section[data-section="youtube"]',
-                books: '.section[data-section="bookupload"]',
-                bookupload: '.section[data-section="bookupload"]',
                 websites: '.section[data-section="websites"]',
                 emails: '.email-mini',
                 email: '.email-mini',
@@ -1007,7 +852,6 @@ DESIGN RULES:
                 futuretools: '.section[data-section="futuretools"]',
                 urls: '.section[data-section="urls"]',
                 quicklinks: '.section[data-section="quicklinks"]',
-                activity: '.section[data-section="activity"]',
                 footer: '.footer'
             };
             const el = document.querySelector(map[section] || map[section.toLowerCase()]);
@@ -1136,7 +980,7 @@ DESIGN RULES:
             randomChoice: (a) => a[Math.floor(Math.random() * a.length)],
             encode64: (t) => btoa(t),
             decode64: (t) => { try { return atob(t); } catch { return 'Invalid base64'; } },
-            scrollTo: (s) => { const m = { header: '.header', stats: '.stats-row', email: '.email-mini', books: '.section[data-section="bookupload"]', youtube: '.section[data-section="youtube"]', websites: '.section[data-section="websites"]', infrastructure: '.section[data-section="infrastructure"]', github: '.section[data-section="github"]', urls: '.section[data-section="urls"]', footer: '.footer', quicklinks: '.section[data-section="quicklinks"]', bookupload: '.section[data-section="bookupload"]', futuretools: '.section[data-section="futuretools"]', activity: '.section[data-section="activity"]' }; const el = document.querySelector(m[s]); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); return true; } return false; },
+            scrollTo: (s) => { const m = { header: '.header', stats: '.stats-row', email: '.email-mini', youtube: '.section[data-section="youtube"]', websites: '.section[data-section="websites"]', infrastructure: '.section[data-section="infrastructure"]', github: '.section[data-section="github"]', urls: '.section[data-section="urls"]', footer: '.footer', quicklinks: '.section[data-section="quicklinks"]', futuretools: '.section[data-section="futuretools"]' }; const el = document.querySelector(m[s]); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); return true; } return false; },
             showAllSections: () => { document.querySelectorAll('.section').forEach(s => s.style.display = 'block'); },
             hideAllSections: () => { document.querySelectorAll('.section').forEach(s => s.style.display = 'none'); },
             changeCardColor: (c) => { document.querySelectorAll('.card').forEach(cd => cd.style.borderColor = c); },
@@ -1210,7 +1054,7 @@ DESIGN RULES:
             const l = text.toLowerCase();
 
             if (l.startsWith('scroll')) {
-                const targets = ['header', 'stats', 'email', 'books', 'youtube', 'websites', 'infrastructure', 'github', 'urls', 'footer', 'quicklinks', 'bookupload', 'futuretools', 'activity'];
+                const targets = ['header', 'stats', 'email', 'youtube', 'websites', 'infrastructure', 'github', 'urls', 'footer', 'quicklinks', 'futuretools'];
                 for (const t of targets) { if (l.includes(t)) { websiteControl.scrollTo(t); meowAddMsg('bot', '📜 Scrolling to <strong>' + t + '</strong>!'); return; } }
                 if (l.includes('top') || l.includes('up')) { window.scrollTo({ top: 0, behavior: 'smooth' }); meowAddMsg('bot', '📜 Scrolling to top!'); return; }
                 if (l.includes('bottom') || l.includes('down')) { window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }); meowAddMsg('bot', '📜 Scrolling to bottom!'); return; }
@@ -1218,14 +1062,14 @@ DESIGN RULES:
 
             if (l.startsWith('hide ')) {
                 if (l.includes('all')) { websiteControl.hideAllSections(); meowAddMsg('bot', '👁️ All sections hidden!'); return; }
-                const names = ['email', 'books', 'youtube', 'websites', 'infrastructure', 'github', 'urls', 'quicklinks', 'bookupload', 'futuretools', 'activity'];
+                const names = ['email', 'youtube', 'websites', 'infrastructure', 'github', 'urls', 'quicklinks', 'futuretools'];
                 const titles = document.querySelectorAll('.section-title');
                 for (let i = 0; i < titles.length; i++) { for (const n of names) { if (l.includes(n) && titles[i].textContent.toLowerCase().includes(n)) { titles[i].closest('.section').style.display = 'none'; meowAddMsg('bot', '👁️ ' + n + ' hidden!'); return; } } }
             }
 
             if (l.startsWith('show ')) {
                 if (l.includes('all')) { websiteControl.showAllSections(); meowAddMsg('bot', '👁️ All visible!'); return; }
-                const names = ['email', 'books', 'youtube', 'websites', 'infrastructure', 'github', 'urls', 'quicklinks', 'bookupload', 'futuretools', 'activity'];
+                const names = ['email', 'youtube', 'websites', 'infrastructure', 'github', 'urls', 'quicklinks', 'futuretools'];
                 const titles = document.querySelectorAll('.section-title');
                 for (let i = 0; i < titles.length; i++) { for (const n of names) { if (l.includes(n) && titles[i].textContent.toLowerCase().includes(n)) { titles[i].closest('.section').style.display = 'block'; meowAddMsg('bot', '👁️ ' + n + ' visible!'); return; } } }
             }
@@ -1235,7 +1079,7 @@ DESIGN RULES:
             if (l.includes('joke')) { try { const j = await fetch('https://official-joke-api.appspot.com/random_joke').then(r=>r.json()); meowAddMsg('bot', '😄 ' + j.setup + '<br><strong>' + j.punchline + '</strong>'); } catch { meowAddMsg('bot', '😄 Why did the cat join Instagram? To get more followers! 🐱'); } return; }
             if (l.includes('news')) { meowAddMsg('bot', '📰 <a href="https://news.ycombinator.com" target="_blank" style="color:#ffb74d">Hacker News</a> • <a href="https://www.techcrunch.com" target="_blank" style="color:#ffb74d">TechCrunch</a> • <a href="https://www.theverge.com" target="_blank" style="color:#ffb74d">The Verge</a>'); return; }
             if (l.startsWith('system') || l.startsWith('device')) { meowAddMsg('bot', '💻 ' + websiteControl.getSystemInfo()); return; }
-            if (l.startsWith('project') || l.startsWith('repo')) { meowAddMsg('bot', '📂 <strong>Projects (14):</strong><br>• AI Content Network<br>• Portfolio<br>• Cat Podcast<br>• Stick Cat Academy<br>• AI News Bot<br>• Rumble Podcast<br>• Ebook Builder<br>• Dashboard<br>• MEOW<br>• Healthcare Updates<br>• ToolVerse<br>• JabilliCloud Kitchen<br>• Supermarket<br>• Practical AI Healthcare'); return; }
+            if (l.startsWith('project') || l.startsWith('repo')) { meowAddMsg('bot', '📂 <strong>Projects (12):</strong><br>• AI Content Network<br>• Portfolio<br>• Cat Podcast<br>• AI News Bot<br>• Ebook Builder<br>• Dashboard<br>• MEOW<br>• Healthcare Updates<br>• ToolVerse<br>• JabilliCloud Kitchen<br>• Supermarket<br>• Practical AI Healthcare'); return; }
             if (l.includes('quote')) { const q = await websiteControl.getQuote(); meowAddMsg('bot', '💡 ' + q); return; }
 
             if (l.includes('list url') || l.includes('show url')) { meowAddMsg('bot', '🔗 <strong>URLs:</strong><br>' + projectUrls.map((u,i) => (i+1)+'. <strong>'+u.name+'</strong>').join('<br>')); return; }
@@ -1301,9 +1145,8 @@ DESIGN RULES:
             if (l.includes('hello') || l.includes('hi ') || l === 'hi' || l.includes('hey')) { meowAddMsg('bot', 'Hello! 🐱 How can I help?'); return; }
             if (l.includes('thank')) { meowAddMsg('bot', 'You\'re welcome! 🐱'); return; }
             if (l.includes('clear chat') || l === 'clear') { const c = document.getElementById('meowMessages'); if (c) c.innerHTML = ''; meowAddMsg('bot', '🗑️ Cleared!'); return; }
-            if (l.includes('youtube') || l.includes('channel')) { meowAddMsg('bot', '📺 <strong>Channels:</strong><br>• AI Content Network<br>• CatHub Podcast<br>• Future Intelligence<br>• Stick Cat Academy'); return; }
+            if (l.includes('youtube') || l.includes('channel')) { meowAddMsg('bot', '📺 <strong>Channels:</strong><br>• AI Content Network<br>• CatHub Podcast<br>• Future Intelligence'); return; }
             if (l.includes('book')) { meowAddMsg('bot', '📚 <strong>Books:</strong><br>• Book 1: Do\'s & Don\'ts ✅<br>• Book 2: Stop Data Leaking ✅<br>• Book 3: Implementation 📝 READY TO UPLOAD<br><br>🛒 <a href="https://gumroad.com/dashboard" target="_blank" style="color:#4FD1C5">Gumroad Upload</a> | <a href="https://kdp.amazon.com" target="_blank" style="color:#ffb74d">KDP Upload</a><br><br>Say <strong>"copy prompt"</strong> for the Gemini cover prompt.'); return; }
-            if (l.includes('copy prompt')) { copyGeminiPrompt(); meowAddMsg('bot', '📋 Gemini cover prompt copied! Paste it into Gemini to generate book covers.'); return; }
 
             if (l.includes('help') || l.includes('what can you do')) { meowAddMsg('bot', '🐱 <strong>MEOW Commands:</strong><br><br>📋 Tasks: "add/list/complete/remove task"<br>📝 Notes: "add/list/delete note"<br>⏰ Reminders: "remind me... in X min"<br>⏱️ Timer: "start/stop timer"<br>🧮 Calculator: "calculate 2+2"<br>🔄 Converter: "convert 5 km to miles"<br>🔗 URLs: "list/add/remove/open url"<br>🌤️ Weather: "weather"<br>😄 Joke: "joke"<br>💡 Quote: "quote"<br>📰 News: "news"<br>💻 System: "system info"<br>🎨 Theme: "apply [theme]"<br>📜 Scroll: "scroll to [section]"<br>👁️ Hide/Show: "hide/show [section]"<br>🔤 Font: "font small/large"<br>🔐 Encode: "encode/decode text"<br>🎲 Random: "random number/color"<br>🧹 Clear: "clear chat"'); return; }
 
